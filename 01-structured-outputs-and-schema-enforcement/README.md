@@ -3,6 +3,10 @@
 > **Layer 1: Core Interface & Determinism**  
 > *Turning a single probabilistic LLM call into a reliable, predictable software component.*
 
+## Real-World Scenario: E-Commerce Support & Refund Triage
+
+All four steps in this episode build upon a single backend scenario: an **automated e-commerce customer support & refund decision engine**. The service ingests free-form customer complaints (duplicate card charges, shattered deliveries, shipping delays) and must output a strictly typed decision that downstream billing and ticketing systems can execute safely—while enforcing company policies such as a **$500.00 automated refund cap**, shipping-delay courtesy limits, and safe human escalation when validation or upstream services fail.
+
 ## Architectural Flow
 
 ```mermaid
