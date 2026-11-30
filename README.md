@@ -149,7 +149,7 @@ AI-Systems-Engineering/
 
 ### 1. Prerequisites
 - **Python 3.10+**
-- API key(s) for the LLM provider(s) used in the episode you are running (e.g., OpenAI, Anthropic, Google Gemini)
+- An **OpenAI API key** (`OPENAI_API_KEY`)
 
 ### 2. Clone & Set Up Virtual Environment
 
@@ -165,12 +165,10 @@ pip install -r requirements.txt
 
 ### 3. Configure Environment Variables
 
-Create a `.env` file at the repository root and add the API keys required for the episode you are running:
+Create a `.env` file at the repository root and add your OpenAI API key:
 
 ```dotenv
-OPENAI_API_KEY=your_api_key_here
-ANTHROPIC_API_KEY=your_api_key_here
-GEMINI_API_KEY=your_api_key_here
+OPENAI_API_KEY=your_openai_api_key_here
 ```
 
 `python-dotenv` automatically discovers the root `.env` file when you execute scripts from inside any episode folder, so you only need to maintain your keys in one place—and `.gitignore` ensures `.env` and secret files are never committed.
@@ -181,7 +179,5 @@ Navigate into any episode directory and follow its local instructions:
 
 ```bash
 cd 01-structured-outputs-and-schema-enforcement
-# Install episode-specific packages if present:
-# pip install -r requirements.txt
-python main.py
+python 01_problem_unstructured.py
 ```
