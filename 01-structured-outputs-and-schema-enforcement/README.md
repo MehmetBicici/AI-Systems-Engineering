@@ -1,5 +1,7 @@
 # Episode 01 · Structured Outputs & Schema Enforcement
 
+[![Watch on YouTube](https://img.shields.io/badge/YouTube-Watch%20Episode%2001-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtu.be/-cWceqfRtgQ)
+
 > **Layer 1: Core Interface & Determinism**  
 > *Turning a single probabilistic LLM call into a reliable, predictable software component.*
 

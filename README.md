@@ -42,7 +42,7 @@ flowchart TB
 ### Layer 1: Core Interface & Determinism
 *Turning a single probabilistic LLM call into a reliable, predictable software component.*
 
-1. **Structured Outputs & Schema Enforcement** (`01-structured-outputs-and-schema-enforcement/`)
+1. **Structured Outputs & Schema Enforcement** ([`01-structured-outputs-and-schema-enforcement/`](./01-structured-outputs-and-schema-enforcement) · [▶ Watch on YouTube](https://youtu.be/-cWceqfRtgQ))
    - Forcing probabilistic text generation into deterministic JSON schemas (constrained decoding)
    - Validation layers with Pydantic
    - Automated retry and fallback loops when schema validation fails
