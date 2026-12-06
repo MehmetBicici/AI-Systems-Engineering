@@ -13,10 +13,9 @@ This script demonstrates two critical resilience patterns:
 
 import json
 import os
-import queue
 import sys
-import threading
 import time
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeoutError
 from typing import Any, Callable, Dict, List, Tuple, Type
 import openai
 from dotenv import load_dotenv
@@ -76,8 +75,8 @@ def get_order_details(args: GetOrderDetailsArgs) -> Dict[str, Any]:
 def track_shipment(args: TrackShipmentArgs) -> Dict[str, Any]:
     code = args.tracking_number.upper()
     if code == "TRK-HANG-99":
-        # Simulate an unresponsive third-party carrier API stalling for 30 seconds!
-        time.sleep(30.0)
+        # Simulate a slow/unresponsive carrier API taking 3.5s (> 1.5s timeout!)
+        time.sleep(3.5)
     if code == "TRK-7741":
         return {"tracking_number": code, "status": "delayed", "delay_days": 4}
     raise LookupError(f"Tracking number '{code}' not found.")
@@ -129,13 +128,17 @@ TOOLS = [
 # ==============================================================================
 # Fault-Tolerant Tool Executor (Timeout + Error Serialization)
 # ==============================================================================
+# Shared background worker pool used to enforce per-tool execution timeouts
+TOOL_EXECUTOR = ThreadPoolExecutor(max_workers=4)
+
+
 def execute_tool_safely(
     name: str,
     raw_arguments: str,
     timeout_seconds: float = TOOL_TIMEOUT_SECONDS,
 ) -> Dict[str, Any]:
     """
-    Run a registered tool inside an isolated daemon worker thread with a strict timeout.
+    Validate arguments and run a tool with a strict timeout.
     Never raises tool exceptions into the main loop; always returns a JSON-serializable dict.
     """
     if name not in TOOL_REGISTRY:
@@ -146,38 +149,12 @@ def execute_tool_safely(
 
     try:
         validated_args = schema_cls.model_validate_json(raw_arguments)
-    except Exception as exc:  # noqa: BLE001
+        future = TOOL_EXECUTOR.submit(handler_fn, validated_args)
+        result = future.result(timeout=timeout_seconds)
         elapsed_ms = (time.perf_counter() - start) * 1000
-        return {
-            "ok": False,
-            "error_type": type(exc).__name__,
-            "latency_ms": round(elapsed_ms, 1),
-            "error": str(exc),
-        }
+        return {"ok": True, "latency_ms": round(elapsed_ms, 1), "data": result}
 
-    outcome_queue: "queue.Queue[Tuple[bool, Any]]" = queue.Queue(maxsize=1)
-
-    def _worker() -> None:
-        try:
-            outcome_queue.put((True, handler_fn(validated_args)))
-        except Exception as exc:  # noqa: BLE001
-            outcome_queue.put((False, exc))
-
-    worker = threading.Thread(target=_worker, daemon=True)
-    worker.start()
-
-    try:
-        succeeded, payload = outcome_queue.get(timeout=timeout_seconds)
-        elapsed_ms = (time.perf_counter() - start) * 1000
-        if succeeded:
-            return {"ok": True, "latency_ms": round(elapsed_ms, 1), "data": payload}
-        return {
-            "ok": False,
-            "error_type": type(payload).__name__,
-            "latency_ms": round(elapsed_ms, 1),
-            "error": str(payload),
-        }
-    except queue.Empty:
+    except FuturesTimeoutError:
         elapsed_ms = (time.perf_counter() - start) * 1000
         return {
             "ok": False,
@@ -187,6 +164,14 @@ def execute_tool_safely(
                 f"Tool '{name}' timed out after {timeout_seconds:.1f}s. "
                 "The upstream service is currently unresponsive; do not retry the same call."
             ),
+        }
+    except Exception as exc:  # noqa: BLE001
+        elapsed_ms = (time.perf_counter() - start) * 1000
+        return {
+            "ok": False,
+            "error_type": type(exc).__name__,
+            "latency_ms": round(elapsed_ms, 1),
+            "error": str(exc),
         }
 
 
