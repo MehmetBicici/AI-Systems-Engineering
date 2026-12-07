@@ -47,7 +47,7 @@ flowchart TB
    - Validation layers with Pydantic
    - Automated retry and fallback loops when schema validation fails
 
-2. **Function / Tool Calling & Execution Loop** ([`02-tool-calling-and-execution-loop/`](./02-tool-calling-and-execution-loop))
+2. **Function / Tool Calling & Execution Loop** ([`02-tool-calling-and-execution-loop/`](./02-tool-calling-and-execution-loop) · [▶ Watch on YouTube](https://youtu.be/QprMJFPe86U))
    - Why LLMs never execute code directly—separating tool intent generation from execution
    - JSON Schema-based tool call generation and the backend execution loop
    - Feeding tool execution errors back to the model and enforcing strict timeouts

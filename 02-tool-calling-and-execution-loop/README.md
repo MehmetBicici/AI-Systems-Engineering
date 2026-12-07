@@ -1,5 +1,7 @@
 # Episode 02 · Function / Tool Calling & Execution Loop
 
+[![Watch on YouTube](https://img.shields.io/badge/YouTube-Watch%20Episode%2002-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtu.be/QprMJFPe86U)
+
 > **Layer 1: Core Interface & Determinism**  
 > *Connecting a deterministic LLM interface to real backend functions, databases, and external APIs.*
 
