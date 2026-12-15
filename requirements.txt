@@ -5,8 +5,9 @@
 #   pip install -r requirements.txt
 # ==============================================================================
 
-# Core LLM SDK (OpenAI)
+# Core LLM SDK & Tokenizer (OpenAI)
 openai>=1.68.0
+tiktoken>=0.8.0
 
 # Environment & configuration
 python-dotenv>=1.0.1
