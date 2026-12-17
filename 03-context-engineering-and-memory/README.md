@@ -1,5 +1,7 @@
 # Episode 03 · Context Engineering & Memory Architecture
 
+[![Watch on YouTube](https://img.shields.io/badge/YouTube-Watch%20Episode%2003-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtu.be/7bwTyf143do)
+
 > **Layer 1: Core Interface & Determinism**  
 > *Managing the LLM's working memory (Context Window) and persistent memory (Disk) so accuracy stays high and token costs stay bounded.*
 
