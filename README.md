@@ -52,7 +52,7 @@ flowchart TB
    - JSON Schema-based tool call generation and the backend execution loop
    - Feeding tool execution errors back to the model and enforcing strict timeouts
 
-3. **Context Engineering & Memory Architecture** ([`03-context-engineering-and-memory/`](./03-context-engineering-and-memory))
+3. **Context Engineering & Memory Architecture** ([`03-context-engineering-and-memory/`](./03-context-engineering-and-memory) · [▶ Watch on YouTube](https://youtu.be/7bwTyf143do))
    - Context window budgeting and attention degradation as token count grows (*context rot*)
    - Short-term memory strategies: sliding window vs. iterative summarization
    - Long-term memory pipelines: episodic and semantic storage & retrieval flows
